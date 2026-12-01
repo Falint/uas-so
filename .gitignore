@@ -6,6 +6,8 @@
 *.iso
 *.iso.sig
 *.iso.sha256
+*.iso.sha512
+*.qcow
 *.qcow2
 *.raw
 *.img
@@ -15,6 +17,10 @@
 *.vhdx
 *.log
 *.tmp
+
+# Downloaded package archives and partial downloads.
+*.pkg.tar.*
+*.part
 
 # Secrets and local credentials.
 .env

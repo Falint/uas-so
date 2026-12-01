@@ -1,1 +1,1 @@
-%wheel ALL=(ALL:ALL) ALL
+live ALL=(ALL:ALL) NOPASSWD: ALL
