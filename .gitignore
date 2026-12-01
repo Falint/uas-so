@@ -1,0 +1,32 @@
+# Build output: keep all existing work and ISO artifacts out of Git.
+/work/
+/out/
+/build/
+/.cache/
+*.iso
+*.iso.sig
+*.iso.sha256
+*.qcow2
+*.raw
+*.img
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.log
+*.tmp
+
+# Secrets and local credentials.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials
+
+# Editor files.
+*.swp
+*.swo
+*~
