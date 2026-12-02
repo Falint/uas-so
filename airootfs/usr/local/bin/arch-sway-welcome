@@ -13,7 +13,7 @@ if zenity --question --title="Selamat datang di UAS-SO" \
   --width=480 --no-markup --default-cancel \
   --text="Coba desktop Sway tanpa menginstal, atau buka installer untuk memasang UAS-SO ke disk.
 
-Installer memerlukan internet. Pilih akun dan disk tujuan sebelum menyetujui instalasi." \
+Installer memerlukan internet. Pilih akun di authentication dan disk tujuan di disk partinion sebelum menyetujui instalasi." \
   --ok-label="Buka installer" --cancel-label="Coba live"; then
   if [ ! -r "$preset" ] || [ ! -r "$plugin" ]; then
     zenity --error --title="Installer belum tersedia" --no-markup \
