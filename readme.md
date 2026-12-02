@@ -2,6 +2,27 @@
 
 Profil Archiso untuk membuat live ISO Arch Linux x86_64 dengan desktop Sway.
 
+## Pilihan sesi live
+
+Saat akun `live` masuk ke Sway, dialog pembuka menyediakan dua tombol:
+
+- **Coba live** menutup dialog dan melanjutkan desktop live tanpa menjalankan installer.
+- **Buka installer** membuka Foot dan menjalankan Archinstall secara interaktif dengan preset dan plugin desktop remaster.
+
+Menutup dialog sama dengan memilih **Coba live**. Untuk membuka lagi, jalankan `arch-sway-welcome` dari terminal sesi live. Dialog tidak muncul melalui reload konfigurasi Sway atau pada sistem terinstal.
+
+Preset sumber berada di `airootfs/usr/share/arch-sway/archinstall.json`. Pengguna harus memilih akun dan disk tujuan, lalu meninjau konfigurasi sebelum instalasi. Internet diperlukan. Membuka installer belum memformat disk; menyetujui instalasi dapat menghapus data pada disk yang dipilih.
+
+Plugin memasang paket dari `desktop-packages.txt` dan menyalin konfigurasi Sway, i3status, serta portal ke `/etc/skel` sistem tujuan sebelum Archinstall membuat akun. Setiap akun yang dibuat pengguna otomatis mendapat konfigurasi tersebut melalui `useradd -m`. Baris welcome khusus live dihapus dari konfigurasi target. Password, sudoers, dan autologin live tidak disalin.
+
+Untuk alur otomatis dari terminal, gunakan perintah yang sama dengan tombol GUI:
+
+```bash
+sudo archinstall --config /usr/share/arch-sway/archinstall.json --plugin /usr/share/arch-sway/installer-plugin.py
+```
+
+Menjalankan dengan `--config` saja tidak memuat plugin penyalin desktop. Integrasi menggunakan hook `on_install` Archinstall 4.5; urutan hook perlu diperiksa ulang saat versi installer diperbarui. Bagian 13 panduan merupakan alternatif manual untuk instalasi tanpa plugin.
+
 ## Build ISO
 
 Jalankan dari root repository pada Arch Linux atau CachyOS. Gunakan Bash atau Zsh.

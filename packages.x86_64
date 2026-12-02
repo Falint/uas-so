@@ -145,3 +145,4 @@ polkit
 polkit-gnome
 ttf-dejavu
 xorg-xwayland
+zenity

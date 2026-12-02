@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Keep the welcome screen exclusive to the live session, even if the Sway config is copied.
+if [ "$(id -un)" != live ] || [ ! -d /run/archiso/bootmnt ]; then
+  exit 0
+fi
+
+preset=/usr/share/arch-sway/archinstall.json
+plugin=/usr/share/arch-sway/installer-plugin.py
+
+if zenity --question --title="Selamat datang di UAS-SO" \
+  --width=480 --no-markup --default-cancel \
+  --text="Coba desktop Sway tanpa menginstal, atau buka installer untuk memasang UAS-SO ke disk.
+
+Installer memerlukan internet. Pilih akun dan disk tujuan sebelum menyetujui instalasi." \
+  --ok-label="Buka installer" --cancel-label="Coba live"; then
+  if [ ! -r "$preset" ] || [ ! -r "$plugin" ]; then
+    zenity --error --title="Installer belum tersedia" --no-markup \
+      --text="Preset atau integrasi desktop tidak dapat dibaca. Periksa $preset dan $plugin."
+    exit 1
+  fi
+  exec foot --title="Installer UAS-SO" --hold sudo archinstall --config "$preset" --plugin "$plugin"
+else
+  result=$?
+  # Cancel and closing the window both leave the user in the live desktop.
+  if [ "$result" -eq 1 ]; then
+    exit 0
+  fi
+  exit "$result"
+fi

@@ -58,5 +58,7 @@ bar {
 }
 
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec foot
+exec arch-sway-welcome
 
 include /etc/sway/config.d/*

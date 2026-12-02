@@ -1,0 +1,55 @@
+{
+    "app_config": {
+        "audio_config": { "audio": "pipewire" },
+        "bluetooth_config": { "enabled": true }
+    },
+    "archinstall_language": "English",
+    "bootloader_config": {
+        "bootloader": "Grub",
+        "removable": false,
+        "uki": false
+    },
+    "custom_commands": [],
+    "firmware_optdeps": [],
+    "hostname": "arch-uas-so",
+    "kernels": ["linux"],
+    "locale_config": {
+        "console_font": "default8x16",
+        "kb_layout": "us",
+        "sys_enc": "UTF-8",
+        "sys_lang": "en_US.UTF-8"
+    },
+    "mirror_config": {
+        "custom_repositories": [],
+        "custom_servers": [],
+        "mirror_regions": {
+            "Indonesia": [
+                "http://mirror.gi.co.id/archlinux/$repo/os/$arch",
+                "https://mirror.gi.co.id/archlinux/$repo/os/$arch",
+                "http://kebo.pens.ac.id/archlinux/$repo/os/$arch",
+                "https://kacabenggala.uny.ac.id/archlinux/$repo/os/$arch",
+                "http://mirror.citrahost.com/archlinux/$repo/os/$arch",
+                "https://mirror.citrahost.com/archlinux/$repo/os/$arch"
+            ]
+        },
+        "optional_repositories": []
+    },
+    "network_config": { "type": "nm" },
+    "ntp": true,
+    "packages": [],
+    "pacman_config": { "color": true, "parallel_downloads": 5 },
+    "profile_config": {
+        "gfx_driver": "All open-source",
+        "greeter": "lightdm-gtk-greeter",
+        "profile": {
+            "custom_settings": { "Sway": { "seat_access": "seatd" } },
+            "details": ["Sway"],
+            "main": "Desktop"
+        }
+    },
+    "script": null,
+    "services": [],
+    "swap": { "algorithm": "zstd", "enabled": true },
+    "timezone": "Asia/Jakarta",
+    "version": "4.5"
+}
