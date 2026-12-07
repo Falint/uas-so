@@ -9,9 +9,9 @@ fi
 preset=/usr/share/arch-sway/archinstall.json
 plugin=/usr/share/arch-sway/installer-plugin.py
 
-if zenity --question --title="Selamat datang di UAS-SO" \
+if zenity --question --title="Selamat datang di Slyux" \
   --width=480 --no-markup --default-cancel \
-  --text="Coba desktop Sway tanpa menginstal, atau buka installer untuk memasang UAS-SO ke disk.
+  --text="Coba desktop Sway tanpa menginstal, atau buka installer untuk memasang Slyux ke disk.
 
 Installer memerlukan internet. Pilih akun di authentication dan disk tujuan di disk partinion sebelum menyetujui instalasi." \
   --ok-label="Buka installer" --cancel-label="Coba live"; then
@@ -20,7 +20,7 @@ Installer memerlukan internet. Pilih akun di authentication dan disk tujuan di d
       --text="Preset atau integrasi desktop tidak dapat dibaca. Periksa $preset dan $plugin."
     exit 1
   fi
-  exec foot --title="Installer UAS-SO" --hold sudo archinstall --config "$preset" --plugin "$plugin"
+  exec foot --title="Installer Slyux" --hold sudo archinstall --config "$preset" --plugin "$plugin"
 else
   result=$?
   # Cancel and closing the window both leave the user in the live desktop.

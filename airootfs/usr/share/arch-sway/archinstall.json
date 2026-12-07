@@ -11,7 +11,7 @@
     },
     "custom_commands": [],
     "firmware_optdeps": [],
-    "hostname": "arch-uas-so",
+    "hostname": "Slyux-Linux",
     "kernels": ["linux"],
     "locale_config": {
         "console_font": "default8x16",
