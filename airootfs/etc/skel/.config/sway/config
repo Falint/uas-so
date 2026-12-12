@@ -3,7 +3,7 @@ set $term foot
 set $menu wmenu-run
 
 font pango:DejaVu Sans Mono 10
-output * bg "#111827" solid_color
+output * bg /usr/share/backgrounds/slyux-wallpaper.jpg fill
 
 input type:keyboard {
     xkb_layout us
