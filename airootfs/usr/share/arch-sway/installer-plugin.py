@@ -4,7 +4,8 @@ import shutil
 
 __archinstall__version__ = 4.5
 LIVE_ROOT = Path("/")
-COMPONENTS = ("sway", "i3status", "xdg-desktop-portal")
+COMPONENTS = ("sway", "waybar", "xdg-desktop-portal", "fastfetch")
+BRANDING_ASSETS = ("usr/share/pixmaps/slyux-transparan.png",)
 
 
 class Plugin:
@@ -33,6 +34,15 @@ class Plugin:
                     if not destination.resolve().is_relative_to(target) or destination.is_symlink():
                         raise RuntimeError(f"Path konfigurasi target tidak aman: {destination}")
                     files.append((path, destination))
+
+        for relative in BRANDING_ASSETS:
+            source = LIVE_ROOT / relative
+            destination = target / relative
+            if not source.is_file() or source.is_symlink():
+                raise RuntimeError(f"Aset branding tidak tersedia: {source}")
+            if not destination.resolve().is_relative_to(target) or destination.is_symlink():
+                raise RuntimeError(f"Path aset target tidak aman: {destination}")
+            files.append((source, destination))
 
         installation.add_additional_packages(packages)
         for source, destination in files:

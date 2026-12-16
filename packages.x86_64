@@ -129,8 +129,11 @@ zsh
 sway
 swaybg
 foot
+fastfetch
+chafa
+imagemagick
 wmenu
-i3status
+waybar
 mesa
 networkmanager
 pipewire

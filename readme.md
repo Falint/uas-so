@@ -13,7 +13,7 @@ Menutup dialog sama dengan memilih **Coba live**. Untuk membuka lagi, jalankan `
 
 Preset sumber berada di `airootfs/usr/share/arch-sway/archinstall.json`. Pengguna harus memilih akun dan disk tujuan, lalu meninjau konfigurasi sebelum instalasi. Internet diperlukan. Membuka installer belum memformat disk; menyetujui instalasi dapat menghapus data pada disk yang dipilih.
 
-Plugin memasang paket dari `desktop-packages.txt` dan menyalin konfigurasi Sway, i3status, serta portal ke `/etc/skel` sistem tujuan sebelum Archinstall membuat akun. Setiap akun yang dibuat pengguna otomatis mendapat konfigurasi tersebut melalui `useradd -m`. Baris welcome khusus live dihapus dari konfigurasi target. Password, sudoers, dan autologin live tidak disalin.
+Plugin memasang paket dari `desktop-packages.txt` dan menyalin konfigurasi Sway, Waybar, Fastfetch, portal, serta logo Slyux ke sistem tujuan sebelum Archinstall membuat akun. Setiap akun yang dibuat pengguna otomatis mendapat konfigurasi melalui `/etc/skel` saat `useradd -m`. Baris welcome khusus live dihapus dari konfigurasi Sway target. Password, sudoers, dan autologin live tidak disalin.
 
 Untuk alur otomatis dari terminal, gunakan perintah yang sama dengan tombol GUI:
 

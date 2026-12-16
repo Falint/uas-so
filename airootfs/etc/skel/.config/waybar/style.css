@@ -1,0 +1,159 @@
+* {
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: transparent;
+  color: #cdd6f4;
+}
+
+/* Gaya dasar kapsul (pill) untuk semua modul */
+#workspaces,
+#mode,
+#window,
+#clock,
+#privacy,
+#cpu,
+#memory,
+#temperature,
+#pulseaudio,
+#backlight,
+#network,
+#battery,
+#idle_inhibitor,
+#tray {
+  background-color: rgba(30, 30, 46, 0.92);
+  color: #cdd6f4;
+  padding: 2px 11px;
+  margin: 0 2px;
+  border-radius: 8px;
+  border: 1px solid #313244;
+}
+
+/* Sembunyikan window title jika workspace kosong */
+window#waybar.empty #window {
+  background-color: transparent;
+  border: none;
+}
+
+/* Workspaces */
+#workspaces {
+  padding: 2px 4px;
+}
+
+#workspaces button {
+  padding: 0 7px;
+  margin: 0 2px;
+  color: #7f849c;
+  background-color: transparent;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+  background-color: #313244;
+  color: #cdd6f4;
+}
+
+#workspaces button.focused {
+  background-color: #f5c2e7;
+  color: #1e1e2e;
+  font-weight: 700;
+}
+
+#workspaces button.urgent {
+  background-color: #f38ba8;
+  color: #1e1e2e;
+}
+
+/* Mode resize Sway */
+#mode {
+  background-color: #fab387;
+  color: #1e1e2e;
+}
+
+/* Jam di tengah */
+#clock {
+  color: #f5c2e7;
+  border-color: rgba(245, 194, 231, 0.35);
+}
+
+/* Warna aksen tiap modul kanan */
+#cpu {
+  color: #89b4fa;
+}
+
+#memory {
+  color: #cba6f7;
+}
+
+#temperature {
+  color: #fab387;
+}
+
+#temperature.critical {
+  color: #f38ba8;
+}
+
+#pulseaudio {
+  color: #f9e2af;
+}
+
+#pulseaudio.muted {
+  color: #6c7086;
+}
+
+#backlight {
+  color: #f5e0dc;
+}
+
+#network {
+  color: #94e2d5;
+}
+
+#network.disconnected {
+  color: #f38ba8;
+}
+
+#battery {
+  color: #a6e3a1;
+}
+
+#battery.warning:not(.charging) {
+  color: #fab387;
+}
+
+#battery.critical:not(.charging) {
+  background-color: #f38ba8;
+  color: #1e1e2e;
+}
+
+#idle_inhibitor {
+  color: #7f849c;
+}
+
+#idle_inhibitor.activated {
+  color: #f5c2e7;
+  border-color: #f5c2e7;
+}
+
+#privacy {
+  background-color: #f38ba8;
+  color: #1e1e2e;
+}
+
+tooltip {
+  background-color: #1e1e2e;
+  border: 1px solid #f5c2e7;
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: #cdd6f4;
+  padding: 4px;
+}

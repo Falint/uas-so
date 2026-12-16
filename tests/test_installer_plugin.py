@@ -23,6 +23,10 @@ class InstallerPluginTest(unittest.TestCase):
         self.live = self.root / "live"
         for relative in ("etc/skel", "usr/share/arch-sway"):
             shutil.copytree(ROOT / "airootfs" / relative, self.live / relative)
+        pixmaps = self.live / "usr/share/pixmaps"
+        pixmaps.mkdir(parents=True)
+        shutil.copyfile(ROOT / "airootfs/usr/share/pixmaps/slyux-transparan.png",
+                        pixmaps / "slyux-transparan.png")
         self.target = self.root / "target"
         (self.target / "etc").mkdir(parents=True)
         (self.target / "etc/arch-release").touch()
@@ -54,7 +58,8 @@ class InstallerPluginTest(unittest.TestCase):
         for name in ("alice", "budi"):
             home = self.target / "home" / name
             shutil.copytree(self.target / "etc/skel", home)
-            self.assertTrue((home / ".config/i3status/config").is_file())
+            self.assertTrue((home / ".config/waybar/config.jsonc").is_file())
+            self.assertTrue((home / ".config/waybar/style.css").is_file())
             self.assertNotIn("arch-sway-welcome", (home / ".config/sway/config").read_text())
 
     def test_host_root_and_invalid_target_are_rejected(self):
