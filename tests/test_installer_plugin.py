@@ -23,6 +23,10 @@ class InstallerPluginTest(unittest.TestCase):
         self.live = self.root / "live"
         for relative in ("etc/skel", "usr/share/arch-sway"):
             shutil.copytree(ROOT / "airootfs" / relative, self.live / relative)
+        backgrounds = self.live / "usr/share/backgrounds"
+        backgrounds.mkdir(parents=True)
+        shutil.copyfile(ROOT / "airootfs/usr/share/backgrounds/slyux-wallpaper.jpg",
+                        backgrounds / "slyux-wallpaper.jpg")
         pixmaps = self.live / "usr/share/pixmaps"
         pixmaps.mkdir(parents=True)
         shutil.copyfile(ROOT / "airootfs/usr/share/pixmaps/slyux-transparan.png",
@@ -51,6 +55,13 @@ class InstallerPluginTest(unittest.TestCase):
         self.assertFalse((self.target / "etc/passwd").exists())
         self.assertFalse((self.target / "etc/systemd/system/getty@tty1.service.d").exists())
         self.assertIn("exec arch-sway-welcome", (self.live / "etc/skel/.config/sway/config").read_text())
+
+    def test_installs_wallpaper(self):
+        plugin.Plugin().on_install(self.installation)
+        self.assertEqual(
+            (self.target / "usr/share/backgrounds/slyux-wallpaper.jpg").read_bytes(),
+            (self.live / "usr/share/backgrounds/slyux-wallpaper.jpg").read_bytes(),
+        )
 
     def test_user_home_skeleton_is_ready_before_account_creation(self):
         plugin.Plugin().on_install(self.installation)

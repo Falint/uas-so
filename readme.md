@@ -15,6 +15,8 @@ Preset sumber berada di `airootfs/usr/share/arch-sway/archinstall.json`. Penggun
 
 Plugin memasang paket dari `desktop-packages.txt` dan menyalin konfigurasi Sway, Waybar, Fastfetch, portal, serta logo Slyux ke sistem tujuan sebelum Archinstall membuat akun. Setiap akun yang dibuat pengguna otomatis mendapat konfigurasi melalui `/etc/skel` saat `useradd -m`. Baris welcome khusus live dihapus dari konfigurasi Sway target. Password, sudoers, dan autologin live tidak disalin.
 
+Shell live dan akun baru memakai Zsh. Template `/etc/skel/.zshrc` memberi keybind vi, history, completion, plugin syntax highlighting/autosuggestions, serta integrasi fzf dan zoxide bila tersedia. Config tidak mengunduh plugin saat startup.
+
 Untuk alur otomatis dari terminal, gunakan perintah yang sama dengan tombol GUI:
 
 ```bash

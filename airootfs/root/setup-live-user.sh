@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if ! id -u live >/dev/null 2>&1; then
-  useradd --create-home --user-group --groups wheel --shell /bin/bash live
+  useradd --create-home --user-group --groups wheel --shell /bin/zsh live
 fi
 
 passwd --delete live

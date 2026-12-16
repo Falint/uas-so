@@ -4,8 +4,11 @@ import shutil
 
 __archinstall__version__ = 4.5
 LIVE_ROOT = Path("/")
-COMPONENTS = ("sway", "waybar", "xdg-desktop-portal", "fastfetch")
-BRANDING_ASSETS = ("usr/share/pixmaps/slyux-transparan.png",)
+COMPONENTS = ("sway", "waybar", "xdg-desktop-portal", "fastfetch", "foot")
+BRANDING_ASSETS = (
+    "usr/share/pixmaps/slyux-transparan.png",
+    "usr/share/backgrounds/slyux-wallpaper.jpg",
+)
 
 
 class Plugin:
@@ -35,6 +38,14 @@ class Plugin:
                         raise RuntimeError(f"Path konfigurasi target tidak aman: {destination}")
                     files.append((path, destination))
 
+        zshrc = LIVE_ROOT / "etc/skel/.zshrc"
+        if not zshrc.is_file() or zshrc.is_symlink():
+            raise RuntimeError(f"Konfigurasi Zsh tidak tersedia: {zshrc}")
+        zsh_destination = target / "etc/skel/.zshrc"
+        if not zsh_destination.resolve().is_relative_to(target) or zsh_destination.is_symlink():
+            raise RuntimeError(f"Path konfigurasi target tidak aman: {zsh_destination}")
+        files.append((zshrc, zsh_destination))
+
         for relative in BRANDING_ASSETS:
             source = LIVE_ROOT / relative
             destination = target / relative
@@ -45,6 +56,18 @@ class Plugin:
             files.append((source, destination))
 
         installation.add_additional_packages(packages)
+        useradd_defaults = target / "etc/default/useradd"
+        if (not useradd_defaults.resolve().is_relative_to(target)
+                or useradd_defaults.is_symlink()):
+            raise RuntimeError(f"Konfigurasi useradd target tidak aman: {useradd_defaults}")
+        useradd_defaults.parent.mkdir(parents=True, exist_ok=True)
+        defaults = useradd_defaults.read_text() if useradd_defaults.exists() else ""
+        lines = defaults.splitlines()
+        if not any(line.startswith("SHELL=") for line in lines):
+            lines.append("SHELL=/bin/zsh")
+        useradd_defaults.write_text("\n".join(
+            "SHELL=/bin/zsh" if line.startswith("SHELL=") else line for line in lines
+        ) + "\n")
         for source, destination in files:
             destination.parent.mkdir(parents=True, exist_ok=True)
             if destination.relative_to(target).as_posix() == "etc/skel/.config/sway/config":

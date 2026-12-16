@@ -126,6 +126,11 @@ xdg-utils
 xfsprogs
 xl2tpd
 zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+zsh-completions
+zoxide
+eza
 sway
 swaybg
 foot

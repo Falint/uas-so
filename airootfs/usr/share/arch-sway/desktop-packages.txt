@@ -53,3 +53,9 @@ firefox
 sqlite
 dbeaver
 ttf-jetbrains-mono-nerd
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+zsh-completions
+zoxide
+eza
