@@ -6,6 +6,7 @@ fastfetch
 chafa
 imagemagick
 wmenu
+rofi-wayland
 waybar
 mesa
 networkmanager

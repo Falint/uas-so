@@ -17,9 +17,9 @@ exec hash dbus-update-activation-environment 2>/dev/null && dbus-update-activati
 #-----------#
 # Autostart #
 #-----------#
-exec_always --no-startup-id pkill -x waybar; waybar &
-exec_always --no-startup-id pkill -x mako; mako &
-exec_always --no-startup-id pkill -x nm-applet; nm-applet --indicator &
+exec waybar
+exec mako
+exec nm-applet --indicator
 
 #--------------------#
 # Theme & Appearance #
