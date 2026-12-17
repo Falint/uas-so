@@ -17,6 +17,8 @@
 *.vhdx
 *.log
 *.tmp
+__pycache__/
+*.py[cod]
 
 # Downloaded package archives and partial downloads.
 *.pkg.tar.*

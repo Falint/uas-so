@@ -25,6 +25,14 @@ class Plugin:
             raise RuntimeError("Daftar paket desktop kosong.")
 
         files = []
+        os_release = LIVE_ROOT / "etc/os-release"
+        os_release_destination = target / "etc/os-release"
+        if (not os_release.is_file() or os_release.is_symlink()
+                or not os_release_destination.resolve().is_relative_to(target)
+                or os_release_destination.is_symlink()):
+            raise RuntimeError(f"Identitas os-release tidak tersedia atau target tidak aman: {os_release}")
+        files.append((os_release, os_release_destination))
+
         for component in COMPONENTS:
             source = LIVE_ROOT / "etc/skel/.config" / component
             if not source.is_dir() or source.is_symlink():
